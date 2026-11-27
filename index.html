@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tool Portal</title>
+  <script>
+    // Apply a saved theme before the page draws, to avoid a flash of the wrong theme.
+    try {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/theme.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="site-name" href="index.html">Tool Portal</a>
+      <button class="theme-toggle" type="button" aria-pressed="false">Dark theme</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Tools for Business Process and Engineering Management</h1>
+    <p class="intro">Small web tools for students. Pick a tool below to try it out.</p>
+
+    <ul class="tool-grid">
+      <li>
+        <a class="tool-card" href="tools/tool-1/index.html">
+          <h2>Tool 1 – coming soon</h2>
+          <p>A placeholder while the first tool is being built.</p>
+        </a>
+      </li>
+    </ul>
+  </main>
+</body>
+</html>

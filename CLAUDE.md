@@ -7,8 +7,10 @@
 
 ## Project Structure
 
-The project is nearly empty for now. Everything lives at the top level of the repository:
-
+- `index.html` – the portal homepage, with a grid of tool cards.
+- `css/styles.css` – shared styles, including the light and dark colour sets.
+- `js/theme.js` – the shared light/dark theme toggle.
+- `tools/<tool-name>/index.html` – one folder per tool. For now there is only `tools/tool-1/`, a placeholder.
 - `CLAUDE.md` – this file.
 
 Update this section as files and folders are added.
@@ -33,8 +35,8 @@ A web portal where students of Business Process and Engineering Management try o
 ### Phases
 
 **Phase 1 – Portal and first tool**
-- Homepage, shared header, shared styles and the light/dark theme toggle.
-- Project schedule (CPM) tool:
+- [x] Homepage, shared header, shared styles and the light/dark theme toggle. Tested with a placeholder card, "Tool 1 – coming soon" (`tools/tool-1/`), which opens and returns via the portal navigation. Styling is neutral until a visual design is chosen.
+- [ ] Project schedule (CPM) tool:
   - **In:** tasks with an ID, a name, a duration in days and the tasks that must finish first.
   - **Out:** the project length, the critical path, a results table (earliest/latest start and finish, and slack) and a Gantt chart with the critical path highlighted.
   - Also includes an example project, plain-language error messages and short explanations of each term.
