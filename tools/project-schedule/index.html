@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project schedule (CPM) – Tool Portal</title>
+  <script>
+    // Apply a saved theme before the page draws, to avoid a flash of the wrong theme.
+    try {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../../css/styles.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="../../js/theme.js" defer></script>
+  <script src="cpm.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="site-name" href="../../index.html">Tool Portal</a>
+      <button class="theme-toggle" type="button" aria-pressed="false">Dark theme</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <a class="back-link" href="../../index.html">&larr; Back to all tools</a>
+    <h1>Project schedule (CPM)</h1>
+    <p class="intro">List your project's tasks, how long each takes and which tasks must finish first. The tool finds the critical path – the chain of tasks that decides how long the whole project takes.</p>
+
+    <form id="task-form" novalidate>
+      <h2 id="tasks-heading">Tasks</h2>
+      <p class="intro">Durations are in days. In "Must finish first", list task IDs separated by commas, for example "A, B". Leave it empty if the task can start straight away.</p>
+
+      <table class="task-table" aria-labelledby="tasks-heading">
+        <thead>
+          <tr>
+            <th scope="col" class="col-id">ID</th>
+            <th scope="col">Task name</th>
+            <th scope="col" class="col-duration">Duration (days)</th>
+            <th scope="col" class="col-preds">Must finish first</th>
+            <th scope="col" class="col-remove"><span class="visually-hidden">Remove</span></th>
+          </tr>
+        </thead>
+        <tbody id="task-rows"></tbody>
+      </table>
+
+      <div class="btn-row">
+        <button type="button" class="btn" id="add-row">Add task</button>
+        <button type="button" class="btn" id="load-example">Load example</button>
+        <button type="button" class="btn" id="clear">Clear</button>
+        <button type="submit" class="btn btn-primary">Calculate</button>
+      </div>
+    </form>
+
+    <div id="messages" aria-live="polite"></div>
+
+    <section id="results" hidden aria-labelledby="results-heading">
+      <h2 id="results-heading" tabindex="-1">Results</h2>
+      <div id="summary"></div>
+
+      <h2>Schedule table</h2>
+      <div class="scroll-box">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Task</th>
+              <th scope="col" class="num">Duration</th>
+              <th scope="col" class="num"><abbr title="Earliest start">ES</abbr></th>
+              <th scope="col" class="num"><abbr title="Earliest finish">EF</abbr></th>
+              <th scope="col" class="num"><abbr title="Latest start">LS</abbr></th>
+              <th scope="col" class="num"><abbr title="Latest finish">LF</abbr></th>
+              <th scope="col" class="num">Slack</th>
+              <th scope="col">Critical?</th>
+            </tr>
+          </thead>
+          <tbody id="result-rows"></tbody>
+        </table>
+      </div>
+
+      <h2>Gantt chart</h2>
+      <ul class="legend">
+        <li><span class="swatch swatch-critical" aria-hidden="true"></span>Critical task (bold label)</li>
+        <li><span class="swatch swatch-normal" aria-hidden="true"></span>Other task</li>
+        <li><span class="swatch swatch-slack" aria-hidden="true"></span>Slack (how late it can finish)</li>
+      </ul>
+      <div class="scroll-box" id="gantt"></div>
+    </section>
+
+    <details>
+      <summary>What do these terms mean?</summary>
+      <dl>
+        <dt>ES – Earliest start</dt>
+        <dd>The soonest a task can begin, once every task it waits for has finished.</dd>
+        <dt>EF – Earliest finish</dt>
+        <dd>The earliest start plus the task's duration.</dd>
+        <dt>LS – Latest start</dt>
+        <dd>The latest a task can begin without making the whole project finish later.</dd>
+        <dt>LF – Latest finish</dt>
+        <dd>The latest a task can end without making the whole project finish later.</dd>
+        <dt>Slack (also called float)</dt>
+        <dd>How many days a task can slip without delaying the project. It is LS minus ES.</dd>
+        <dt>Critical path</dt>
+        <dd>The chain of tasks with zero slack. If any of them runs late, the whole project runs late.</dd>
+        <dt>Day numbers</dt>
+        <dd>Times count days from the start of the project. "Day 0" is the moment the project starts, so a 5-day task starting at day 0 finishes at day 5.</dd>
+      </dl>
+    </details>
+  </main>
+</body>
+</html>

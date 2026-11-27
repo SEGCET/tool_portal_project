@@ -1,0 +1,187 @@
+/* Styles used only by the Project schedule (CPM) tool. */
+
+/* ---- Task input table ---- */
+.task-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.task-table th {
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 0 6px 6px;
+}
+
+.task-table td {
+  padding: 4px 6px;
+  vertical-align: top;
+}
+
+.task-table .col-id { width: 5rem; }
+.task-table .col-duration { width: 8rem; }
+.task-table .col-preds { width: 12rem; }
+.task-table .col-remove { width: 1%; }
+
+/* On wider screens the column headings label the inputs, so the
+   per-cell labels are hidden visually (screen readers still read them). */
+.cell-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* On phones, each task row becomes a stacked card with visible labels. */
+@media (max-width: 599px) {
+  .task-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .task-table,
+  .task-table tbody,
+  .task-table tr,
+  .task-table td {
+    display: block;
+    width: auto;
+  }
+
+  /* ID and duration sit side by side; name and "must finish first" use the full width. */
+  .task-table tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    padding: 8px 4px;
+    margin-bottom: 12px;
+  }
+
+  .task-table .col-id { order: 1; }
+  .task-table .col-duration { order: 2; }
+  .task-table .col-name { order: 3; grid-column: 1 / -1; }
+  .task-table .col-preds { order: 4; grid-column: 1 / -1; }
+  .task-table .col-remove { order: 5; grid-column: 1 / -1; }
+
+  .task-table .col-id,
+  .task-table .col-duration,
+  .task-table .col-preds,
+  .task-table .col-remove {
+    width: auto;
+  }
+
+  .cell-label {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+  }
+}
+
+/* ---- Results ---- */
+.summary {
+  font-size: 1.0625rem;
+  margin: 0 0 4px;
+}
+
+.summary strong {
+  white-space: nowrap;
+}
+
+.data-table tr.is-critical td {
+  font-weight: 700;
+}
+
+.tag-critical {
+  display: inline-block;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  border: 1px solid var(--bar-critical);
+  color: var(--text);
+  border-radius: 4px;
+  padding: 0 6px;
+}
+
+/* ---- Gantt chart (inline SVG) ---- */
+.gantt {
+  display: block;
+}
+
+.gantt text {
+  fill: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.gantt .axis-label {
+  fill: var(--text-muted);
+  font-size: 12px;
+}
+
+.gantt .grid {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.gantt .bar {
+  fill: var(--bar);
+}
+
+.gantt .bar.critical {
+  fill: var(--bar-critical);
+}
+
+.gantt .slack {
+  fill: none;
+  stroke: var(--bar);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+
+.gantt .label-critical {
+  font-weight: 700;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.swatch {
+  display: inline-block;
+  width: 24px;
+  height: 12px;
+  border-radius: 2px;
+}
+
+.swatch-critical { background: var(--bar-critical); }
+.swatch-normal { background: var(--bar); }
+.swatch-slack {
+  border: 1.5px dashed var(--bar);
+  background: transparent;
+}
